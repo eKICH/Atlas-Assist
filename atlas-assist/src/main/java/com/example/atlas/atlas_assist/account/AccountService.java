@@ -2,6 +2,9 @@ package com.example.atlas.atlas_assist.account;
 
 import com.example.atlas.atlas_assist.common.Masking;
 import com.example.atlas.atlas_assist.common.ResourceNotFoundException;
+
+import java.util.UUID;
+
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
@@ -23,6 +26,13 @@ public class AccountService {
         log.info("Account lookup tenant={} account={}", tenantId, Masking.account(accountNumber));
         return accountRepository.findByTenantIdAndAccountNumber(tenantId, accountNumber)
                 .map(AccountResponse::from)
+                .orElseThrow(() -> new ResourceNotFoundException("Account not found"));
+    }
+
+    @Transactional(readOnly = true)
+    public UUID requireAccountId(String tenantId, String accountNumber) {
+        return accountRepository.findByTenantIdAndAccountNumber(tenantId, accountNumber)
+                .map(Account::getId)
                 .orElseThrow(() -> new ResourceNotFoundException("Account not found"));
     }
 
