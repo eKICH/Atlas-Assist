@@ -2,5 +2,27 @@ spring:
   application:
     name: atlas-assist
 
+  datasource:
+      url: ${DB_URL:jdbc:postgresql://localhost:5442/atlas}
+      username: ${DB_USER:atlas}
+      password: ${DB_PASSWORD:atlas}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+  flyway:
+    enabled: true
+
 server:
   port: 8080
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+atlas:
+  provider:
+    base-url: ${PROVIDER_BASE_URL:http://localhost:8090}
+    connect-timeout-ms: ${PROVIDER_CONNECT_TIMEOUT_MS:1000}
+    read-timeout-ms: ${PROVIDER_READ_TIMEOUT_MS:2000}
