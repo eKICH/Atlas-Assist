@@ -26,3 +26,9 @@ atlas:
     base-url: ${PROVIDER_BASE_URL:http://localhost:8090}
     connect-timeout-ms: ${PROVIDER_CONNECT_TIMEOUT_MS:1000}
     read-timeout-ms: ${PROVIDER_READ_TIMEOUT_MS:2000}
+  security:
+    tenants:
+      - id: tenant-a
+        token: ${TENANT_A_TOKEN:demo-token-tenant-a}
+      - id: tenant-b
+        token: ${TENANT_B_TOKEN:demo-token-tenant-b}
