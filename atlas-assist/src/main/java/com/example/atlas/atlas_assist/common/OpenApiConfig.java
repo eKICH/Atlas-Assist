@@ -14,7 +14,12 @@ public class OpenApiConfig {
     @Bean
     OpenAPI atlasOpenApi() {
         return new OpenAPI()
-                .info(new Info().title("Atlas Assist API").version("1.0"))
+                .info(new Info()
+                        .title("Atlas Assist API")
+                        .version("1.0")
+                        .description("Payment investigation and support cases. "
+                                + "Demo tokens: demo-token-tenant-a and demo-token-tenant-b (click Authorize). "
+                                + "Each token sees only its own tenant's data."))
                 .components(new Components().addSecuritySchemes("bearerAuth",
                         new SecurityScheme().type(SecurityScheme.Type.HTTP).scheme("bearer")))
                 .addSecurityItem(new SecurityRequirement().addList("bearerAuth"));

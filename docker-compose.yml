@@ -12,5 +12,26 @@ services:
       interval: 5s
       timeout: 3s
       retries: 10
+
+  mock-provider:
+    build: ./mock-provider
+    ports: ["8090:8090"]
+
+  atlas-assist:
+    build: ./atlas-assist
+    ports: ["8080:8080"]
+    environment:
+      DB_URL: jdbc:postgresql://db:5432/atlas
+      DB_USER: atlas
+      DB_PASSWORD: atlas
+      PROVIDER_BASE_URL: http://mock-provider:8090
+      TENANT_A_TOKEN: ${TENANT_A_TOKEN:-demo-token-tenant-a}
+      TENANT_B_TOKEN: ${TENANT_B_TOKEN:-demo-token-tenant-b}
+    depends_on:
+      db:
+        condition: service_healthy
+      mock-provider:
+        condition: service_started
+
 volumes:
   pgdata:

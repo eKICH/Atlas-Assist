@@ -60,4 +60,16 @@ public class AccountApiIntegrationTest extends AbstractIntegrationTest {
         mvc.perform(get("/api/accounts/ACC-1001")).andExpect(status().isUnauthorized());
     }
 
+    @Test
+    void wrongAuthScheme_isUnauthorized() throws Exception {
+        mvc.perform(get("/api/accounts/ACC-1001").header(HttpHeaders.AUTHORIZATION, "Basic abc"))
+                .andExpect(status().isUnauthorized());
+    }
+
+    @Test
+    void unknownToken_isUnauthorized() throws Exception {
+        mvc.perform(get("/api/accounts/ACC-1001").header(HttpHeaders.AUTHORIZATION, "Bearer nope"))
+                .andExpect(status().isUnauthorized());
+    }
+
 }
